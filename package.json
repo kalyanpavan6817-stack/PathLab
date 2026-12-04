@@ -2,12 +2,17 @@
   "name": "pathlab",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
   "description": "PathLab — Post-Class 10 career exploration web app for students in India",
   "scripts": {
     "dev": "concurrently -n server,client -c yellow,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
     "build": "npm --prefix server run build && npm --prefix client run build",
     "start": "node server/dist/server/src/index.js",
-    "typecheck": "npm --prefix server run typecheck && npm --prefix client run typecheck"
+    "typecheck": "npm --prefix server run typecheck && npm --prefix client run typecheck && tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"
